@@ -1,14 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-    <meta charset="UTF-8">
     <title>BudgetBuddy AI</title>
 </head>
+
 <body>
 
-<h1>BudgetBuddy</h1>
-<p>Welcome to your student budgeting assistant</p>
+<h1>BudgetBuddy AI</h1>
 
+<a href="/add-expense">
+    Add Expense
+</a>
+
+<h2> Total Spending: €{{ total_spending }} </h2>
+
+
+
+<h2>Recent Expenses</h2>
+
+{% if expenses %}
+
+<ul>
+
+{% for expense in expenses %}
+
+    <li>
+        €{{ expense[1] }}
+        -
+        {{ expense[2] }}
+        -
+        {{ expense[3] }}
+    </li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>No expenses recorded yet.</p>
+
+{% endif %}
 
 </body>
+
 </html>
