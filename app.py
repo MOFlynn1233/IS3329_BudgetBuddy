@@ -1,6 +1,6 @@
 from flask import (Flask, render_template, request, redirect)
 from Expenses.expense_service import add_expense, get_expenses
-from Analysis.analysis_service import calculate_total_spending
+from Analysis.analysis_service import calculate_total_spending, largest_category
 
 app = Flask(__name__)
 
@@ -9,7 +9,8 @@ app = Flask(__name__)
 def dashboard():
     expenses = get_expenses()
     total_spending = calculate_total_spending(expenses)
-    return render_template("dashboard.html", expenses=expenses, total_spending=total_spending)
+    biggest_category = largest_category(expenses)
+    return render_template("dashboard.html", expenses=expenses, total_spending=total_spending, biggest_category=biggest_category)
 
 @app.route('/add-expense', methods=['GET', 'POST'])
 def add_expense_page():
@@ -30,8 +31,6 @@ def add_expense_page():
     return render_template(
         'add_expense.html'
     )
-
-
 
 if __name__ == '__main__':
     app.run()

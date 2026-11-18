@@ -4,3 +4,19 @@ def calculate_total_spending(expenses):
         total += expense[1]
 
     return total
+
+def largest_category(expenses):
+    categories = {}
+    for expense in expenses:
+        category = expense[2]
+        amount = expense[1]
+
+        if category not in categories:
+            categories[category] = 0
+
+        categories[category] += amount
+
+    if not categories:
+        return None
+
+    return max(categories, key=categories.get)
