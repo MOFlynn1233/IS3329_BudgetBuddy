@@ -13,7 +13,7 @@
     Add Expense
 </a>
 
-<h2> Total Spending: €{{ total_spending }} </h2>
+<h2> Total Spending: €{{ "%.2f"|format(total_spending) }} </h2>
 <h2> Largest Category: {{ biggest_category }}</h2>
 
 
@@ -27,7 +27,7 @@
 {% for expense in expenses %}
 
     <li>
-        €{{ expense[1] }}
+        €{{ "%.2f"|format(expense[1]) }}
         -
         {{ expense[2] }}
         -
