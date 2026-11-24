@@ -2,6 +2,7 @@ from flask import (Flask, render_template, request, redirect)
 from Expenses.expense_service import add_expense, get_expenses
 from Analysis.analysis_service import calculate_total_spending, largest_category
 from Budget.budget_service import get_monthly_budget, calculate_remaining_budget
+from Forecast.forecast_service import generate_forecast, forecast_status
 
 app = Flask(__name__)
 
@@ -13,7 +14,16 @@ def dashboard():
     biggest_category = largest_category(expenses)
     monthly_budget = get_monthly_budget()
     remaining_budget = calculate_remaining_budget(monthly_budget,total_spending)
-    return render_template("dashboard.html", expenses=expenses, total_spending=total_spending, biggest_category=biggest_category, monthly_budget=monthly_budget, remaining_budget=remaining_budget)
+    forecast = generate_forecast(total_spending)
+    status = forecast_status(forecast,monthly_budget)
+    return render_template("dashboard.html",
+                           expenses=expenses,
+                           total_spending=total_spending,
+                           biggest_category=biggest_category,
+                           monthly_budget=monthly_budget,
+                           remaining_budget=remaining_budget,
+                           forecast=forecast,
+                           status=status)
 
 @app.route('/add-expense', methods=['GET', 'POST'])
 def add_expense_page():
