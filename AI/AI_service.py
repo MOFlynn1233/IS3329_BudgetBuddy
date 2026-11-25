@@ -1,17 +1,31 @@
-def ask_budget_coach(
-        question,
-        total_spending,
-        forecast,
-        budget,
-        biggest_category
-):
+import os
+import requests
+from dotenv import load_dotenv
 
-    if forecast > budget:
-        difference = forecast - budget
-        return (f"Based on your current spending patterns, you are projected to exceed your budget by €{difference:.2f}. Consider reducing your discretionary spending."
-                f"Your biggest area of spending is {biggest_category}. which could be an area to review spending")
+load_dotenv()
 
-    if forecast > (budget * 0.8):
-        return ("You are currently within budget, but your forecast spending is approaching your limit. Continue monitoring your expenses carefully.")
+def ask_budget_coach(question, total_spending, forecast, budget, biggest_category):
 
-    return ("You are currently projected to remain within your monthly budget. Keep up the good spending habits.")
+    api_key = os.getenv("OPENROUTER_API_KEY")
+
+    print("API KEY:", api_key)
+
+    response = requests.post("https://openrouter.ai/api/v1/chat/completions",
+        headers={"Authorization":
+                f"Bearer {api_key}"},
+        json={
+            "model":"nvidia/nemotron-3-ultra-550b-a55b:free",
+            "messages": [{"role": "user",
+                          "content": f"""Question: {question} 
+                          Current Spending: €{total_spending} 
+                          Forecast Spending: €{forecast}
+                          Monthly Budget: €{budget}
+                          Largest Spending Category: {biggest_category}
+                          You are a budgeting coach for university students. Use the information provided to answer the question."""}]})
+
+    data = response.json()
+
+    print("FULL RESPONSE:")
+    print(data)
+
+    return data["choices"][0]["message"]["content"]

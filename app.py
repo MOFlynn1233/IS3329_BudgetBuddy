@@ -1,4 +1,4 @@
-from flask import (Flask, render_template, request, redirect)
+from flask import Flask, render_template, request, redirect
 from Expenses.expense_service import add_expense, get_expenses
 from Analysis.analysis_service import calculate_total_spending, largest_category
 from Budget.budget_service import get_monthly_budget, calculate_remaining_budget
@@ -50,13 +50,8 @@ def ai_coach():
         monthly_budget = get_monthly_budget()
         forecast = generate_forecast(total_spending)
         biggest_category = largest_category(expenses)
-        response = ask_budget_coach(
-            question,
-            total_spending,
-            forecast,
-            monthly_budget,
-            biggest_category,
-        )
+        response = ask_budget_coach(question, total_spending, forecast, monthly_budget, biggest_category)
+        print("AI RESPONSE:", response)
     return render_template("ai_coach.html", response=response)
 
 if __name__ == '__main__':
