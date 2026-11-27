@@ -1,11 +1,24 @@
+import bleach
 from flask import Flask, render_template, request, redirect
 from Expenses.expense_service import add_expense, get_expenses
 from Analysis.analysis_service import calculate_total_spending, largest_category
 from Budget.budget_service import get_monthly_budget, calculate_remaining_budget
 from Forecast.forecast_service import generate_forecast, forecast_status
 from AI.AI_service import ask_budget_coach
+import markdown
+import bleach
+from markupsafe import Markup
 
 app = Flask(__name__)
+
+ALLOWED_TAGS = list(bleach.sanitizer.ALLOWED_TAGS) + [
+    "p", "h1", "h2", "h3", "h4", "ul", "ol", "li", "br", "hr", "pre", "code"
+]
+
+@app.template_filter("md")
+def md_filter(text):
+    html = markdown.markdown(text, extensions=["extra", "nl2br"])
+    return Markup(bleach.clean(html, tags=ALLOWED_TAGS))
 
 @app.route("/")
 def dashboard():
@@ -40,10 +53,6 @@ def add_expense_page():
 
 @app.route("/ai-coach",methods=["GET", "POST"])
 
-@app.route(
-    "/ai-coach",
-    methods=["GET", "POST"]
-)
 def ai_coach():
     response = None
     if request.method == "POST":
@@ -56,7 +65,6 @@ def ai_coach():
         biggest_category = largest_category(expenses)
         #Send the question and required contextual information to the AI coach
         response = ask_budget_coach(question, total_spending, forecast, monthly_budget, biggest_category)
-        print("AI RESPONSE:", response)
     return render_template("ai_coach.html", response=response)
 
 if __name__ == '__main__':

@@ -9,8 +9,6 @@ def ask_budget_coach(question, total_spending, forecast, budget, biggest_categor
     #Loads the API key using the environment variables
     api_key = os.getenv("OPENROUTER_API_KEY")
 
-    print("API KEY:", api_key)
-
     response = requests.post("https://openrouter.ai/api/v1/chat/completions",
         headers={"Authorization":
                 f"Bearer {api_key}"},
