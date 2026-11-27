@@ -1,0 +1,6 @@
+from Forecast.forecast_service import (forecast_status)
+
+def test_forecast_status():
+    result = forecast_status(900,800)
+
+    assert result == "Over Budget"

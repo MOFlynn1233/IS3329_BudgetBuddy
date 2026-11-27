@@ -3,47 +3,201 @@
 
 <head>
     <title>BudgetBuddy AI</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2E7D32;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .overview {
+            border-top: 6px solid #4CAF50;
+        }
+
+        .analytics {
+            border-top: 6px solid #2196F3;
+        }
+
+        .forecast {
+            border-top: 6px solid #FF9800;
+        }
+
+        .expenses {
+            margin-top: 20px;
+            border-top: 6px solid #9C27B0;
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 15px;
+            background: seagreen;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .button:hover {
+            background: #388E3C;
+        }
+
+        .value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+    </style>
+
 </head>
 
 <body>
 
 <h1>BudgetBuddy AI</h1>
 
-<a href="/add-expense"> Add Expense</a>
-<a href="/ai-coach"> Ask AI Coach</a>
+<p class="subtitle">
+    Smart budgeting assistance for university students
+</p>
 
-<h2> Monthly Budget: €{{ "%.2f"|format(monthly_budget) }}</h2>
-<h2> Total Spending: €{{ "%.2f"|format(total_spending) }} </h2>
-<h2> Remaining Budget: €{{ "%.2f"|format(remaining_budget) }}</h2>
-<h2> Forecast Spending: €{{ "%.2f"|format(forecast) }}</h2>
-<h2>Forecast Status:{{ status }}</h2>
-<h2> Largest Category: {{ biggest_category }}</h2>
+<div class="dashboard-grid">
 
+    <div class="card overview">
 
+        <h2>Financial Overview</h2>
 
-<h2>Recent Expenses</h2>
+        <p>Monthly Budget</p>
 
-{% if expenses %}
+        <div class="value">
+            €{{ "%.2f"|format(monthly_budget) }}
+        </div>
 
-<ul>
+        <p>Total Spending</p>
 
-{% for expense in expenses %}
+        <div class="value">
+            €{{ "%.2f"|format(total_spending) }}
+        </div>
 
-    <li>
-        €{{ "%.2f"|format(expense[1]) }}
-        {{ expense[2] }}
-        {{ expense[3] }}
-    </li>
+        <p>Remaining Budget</p>
 
-{% endfor %}
+        <div class="value">
+            €{{ "%.2f"|format(remaining_budget) }}
+        </div>
 
-</ul>
+    </div>
 
-{% else %}
+    <div class="card analytics">
 
-<p>No expenses recorded yet.</p>
+        <h2>Analytics</h2>
 
-{% endif %}
+        <p>
+            Largest Category:
+        </p>
+
+        <div class="value">
+            {{ biggest_category }}
+        </div>
+
+    </div>
+
+    <div class="card forecast">
+
+        <h2>Forecast</h2>
+
+        <p>Forecast Spending</p>
+
+        <div class="value">
+            €{{ "%.2f"|format(forecast) }}
+        </div>
+
+        <p>Status</p>
+
+        <div class="value">
+            {{ status }}
+        </div>
+
+    </div>
+
+</div>
+
+<div class="button-container">
+
+    <a href="/add-expense" class="button">
+        Add Expense
+    </a>
+
+    <a href="/ai-coach" class="button">
+        AI Coach
+    </a>
+
+</div>
+
+<div class="card expenses">
+
+    <h2>Recent Expenses</h2>
+
+    {% if expenses %}
+
+    <ul>
+
+        {% for expense in expenses %}
+
+        <li>
+            €{{ "%.2f"|format(expense[1]) }}
+            -
+            {{ expense[2] }}
+            -
+            {{ expense[3] }}
+        </li>
+
+        {% endfor %}
+
+    </ul>
+
+    {% else %}
+
+    <p>No expenses recorded yet.</p>
+
+    {% endif %}
+
+</div>
 
 </body>
 
