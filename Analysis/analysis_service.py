@@ -6,6 +6,7 @@ def calculate_total_spending(expenses):
     return total
 
 def largest_category(expenses):
+    #Store all spending totals by category
     categories = {}
     for expense in expenses:
         category = expense[2]
@@ -18,5 +19,5 @@ def largest_category(expenses):
 
     if not categories:
         return None
-
+    #This will return the category that has the highest amount of spending in it
     return max(categories, key=categories.get)

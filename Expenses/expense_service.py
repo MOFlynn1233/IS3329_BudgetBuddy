@@ -8,6 +8,7 @@ def add_expense(
 
     conn = get_connection()
 
+    #Insert a new expense into the database
     conn.execute(
         """
         INSERT INTO expenses
@@ -26,22 +27,7 @@ def add_expense(
 
     conn.close()
 
-    def get_expenses():
-        conn = get_connection()
-
-        cursor = conn.execute(
-            """
-            SELECT *
-            FROM expenses
-            """
-        )
-
-        expenses = cursor.fetchall()
-
-        conn.close()
-
-        return expenses
-
+#Gets all expenses for the dashboard to display
 def get_expenses():
 
     conn = get_connection()

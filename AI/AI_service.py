@@ -6,6 +6,7 @@ load_dotenv()
 
 def ask_budget_coach(question, total_spending, forecast, budget, biggest_category):
 
+    #Loads the API key using the environment variables
     api_key = os.getenv("OPENROUTER_API_KEY")
 
     print("API KEY:", api_key)
@@ -25,7 +26,5 @@ def ask_budget_coach(question, total_spending, forecast, budget, biggest_categor
 
     data = response.json()
 
-    print("FULL RESPONSE:")
-    print(data)
-
+    #Returns the AI-generated budgeting advice
     return data["choices"][0]["message"]["content"]

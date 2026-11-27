@@ -9,12 +9,15 @@ app = Flask(__name__)
 
 @app.route("/")
 def dashboard():
+    #Finds all expenses that are in the database
     expenses = get_expenses()
+    #Generate analytics based on stored expenses
     total_spending = calculate_total_spending(expenses)
     biggest_category = largest_category(expenses)
     monthly_budget = get_monthly_budget()
     remaining_budget = calculate_remaining_budget(monthly_budget,total_spending)
     forecast = generate_forecast(total_spending)
+    #This will return the status of your budget (in budget/going over budget)
     status = forecast_status(forecast,monthly_budget)
     return render_template("dashboard.html",
                            expenses=expenses,
@@ -45,11 +48,13 @@ def ai_coach():
     response = None
     if request.method == "POST":
         question = request.form["question"]
+        #Collect any financial data the AI will need in order to answer the question asked
         expenses = get_expenses()
         total_spending = calculate_total_spending(expenses)
         monthly_budget = get_monthly_budget()
         forecast = generate_forecast(total_spending)
         biggest_category = largest_category(expenses)
+        #Send the question and required contextual information to the AI coach
         response = ask_budget_coach(question, total_spending, forecast, monthly_budget, biggest_category)
         print("AI RESPONSE:", response)
     return render_template("ai_coach.html", response=response)
