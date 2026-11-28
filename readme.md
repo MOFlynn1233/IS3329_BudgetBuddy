@@ -30,7 +30,7 @@
 <p>Run the Flask application using: python app.py</p>
 <p>Open the application in a browser by clicking the link in terminal that looks like this: http://127.0.0.1:5000 </p>
 <p>Execute all automated tests using: pytest</p>
-<p>Please give Ai coach between 5/10 seconds to output a response. As a free version of the API is being used for this assignment, the speed it runs at is lower than expected.</p>
+<p>Please give AI coach between 5/10 seconds to output a response. As a free version of the API is being used for this assignment, the speed it runs at is slower than expected.</p>
 
 <h1>Current Limitations</h1>
 <p>My application is currently a functional prototype and therefore does have several limitations:</p>
