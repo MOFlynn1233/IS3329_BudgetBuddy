@@ -25,7 +25,7 @@
     <li>Tests: Automated unit tests.</li>
 </ul>
 
-<h1>Installation + Running</h1>
+<h1>Installation + Running of BudgetBuddy</h1>
 <p>Install all project dependencies using: pip install -r requirements.txt .</p>
 <p>Run the Flask application using: python app.py</p>
 <p>Open the application in a browser by clicking the link in terminal that looks like this: http://127.0.0.1:5000 </p>
