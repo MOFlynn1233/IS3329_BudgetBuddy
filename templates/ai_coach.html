@@ -2,35 +2,78 @@
 <html>
 
 <head>
-    <title>AI Budget Coach</title>
+
+    <title>BudgetBuddy AI Coach</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #2E7D32;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .response-card {
+            border-top: 6px solid #673AB7;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 10px 15px;
+            background: seagreen;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+
 </head>
 
 <body>
 
-<h1>AI Budget Coach</h1>
+<h1> BudgetBuddy AI Coach</h1>
 
-<form method="POST">
+<div class="card">
+    <form method="POST">
+        <label>Ask BudgetBuddy a Question</label>
+        <br><br>
+        <input
+            type="text"
+            name="question"
+            placeholder="Will I exceed my budget this month?"
+            required>
 
-    <label>Ask a question:</label>
+        <button type="submit">
+            Ask Coach
+        </button>
 
-    <br><br>
+    </form>
 
-    <input
-        type="text"
-        name="question"
-        required>
-
-    <br><br>
-
-    <button type="submit">
-        Ask
-    </button>
-
-</form>
+</div>
 
 {% if response %}
-    <h2>Response</h2>
+<div class="card response-card">
+    <h2>BudgetBuddy AI Response</h2>
     <div>{{ response|md }}</div>
+
+</div>
+
 {% endif %}
 
 </body>
