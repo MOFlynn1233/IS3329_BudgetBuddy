@@ -11,6 +11,12 @@ CREATE TABLE IF NOT EXISTS expenses (
 )
 """)
 
+conn.execute("""
+CREATE TABLE IF NOT EXISTS budget (
+    amount REAL
+)
+""")
+
 cursor = conn.execute(
     "SELECT name FROM sqlite_master WHERE type='table';"
 )

@@ -6,11 +6,7 @@ def get_connection():
         os.path.abspath(__file__)
     )
 
-    db_path = os.path.join(
-        BASE_DIR,
-        "budgetbuddy.db"
-    )
-    print(f"Database Path: {db_path}")
+    db_path = os.path.join(BASE_DIR, "budgetbuddy.db")
 
     return sqlite3.connect(db_path)
 
