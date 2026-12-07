@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def ask_budget_coach(question, total_spending, forecast, budget, biggest_category):
+def ask_budget_coach(question, total_spending, forecast, budget, remaining_budget, biggest_category):
 
     try:
         #Loads the API key using the environment variables
@@ -16,12 +16,14 @@ def ask_budget_coach(question, total_spending, forecast, budget, biggest_categor
             json={
                 "model":"nvidia/nemotron-3-ultra-550b-a55b:free",
                 "messages": [{"role": "user",
-                              "content": f"""Question: {question} 
+                              "content": f""" You are BudgetBuddy AI, a budgeting coach for university students.
+                              Question: {question}
+                              Financial Information:  
                               Current Spending: €{total_spending} 
                               Forecast Spending: €{forecast}
                              Monthly Budget: €{budget}
+                             Remaining Budget: €{remaining_budget}
                             Largest Spending Category: {biggest_category}
-                            You are a budgeting coach for university students. Use the information provided to answer the question.
                             Format your response as:
                             Short Answer:
 

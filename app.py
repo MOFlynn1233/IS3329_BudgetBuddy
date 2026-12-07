@@ -61,10 +61,11 @@ def ai_coach():
         expenses = get_expenses()
         total_spending = calculate_total_spending(expenses)
         monthly_budget = get_monthly_budget()
+        remaining_budget = calculate_remaining_budget(monthly_budget, total_spending)
         forecast = generate_forecast(total_spending)
         biggest_category = largest_category(expenses)
         #Send the question and required contextual information to the AI coach
-        response = ask_budget_coach(question, total_spending, forecast, monthly_budget, biggest_category)
+        response = ask_budget_coach(question, total_spending, forecast, monthly_budget, remaining_budget, biggest_category)
     return render_template("ai_coach.html", response=response)
 
 @app.route("/budget", methods=["GET", "POST"])
