@@ -1,6 +1,6 @@
 <h1>BudgetBuddy AI</h1>
-<p>BudgetBuddy is a web-based personal finance application made with university students in mind to help manage their spending and make more informed budgeting decisions.</p>
-<p>The application allows users to record their expenses, analyse spending patterns, track progress against a monthly budget, generate spending forecasts and receiver AI-generated budgeting advice.</p>
+BudgetBuddy is a web-based personal finance application made with university students in mind to help manage their spending and make more informed budgeting decisions.
+The application allows users to record their expenses, analyse spending patterns, track progress against a monthly budget, generate spending forecasts and receiver AI-generated budgeting advice.
 
 <h1>Technologies Used</h1>
 <ul>
@@ -27,22 +27,40 @@
 
 <h1>Installation + Running of BudgetBuddy</h1>
 <p>Install all project dependencies using: pip install -r requirements.txt .</p>
-<p>Run the Flask application using: python app.py</p>
+<p>Run the Flask application using: python app.py .</p>
 <p>Open the application in a browser by clicking the link in terminal that looks like this: http://127.0.0.1:5000 </p>
-<p>Execute all automated tests using: pytest</p>
-<p>Please give AI coach between 5/10 seconds to output a response. As a free version of the API is being used for this assignment, the speed it runs at is slower than expected.</p>
+
+<h1>AI Coach Configuration</h1>
+<p>The AI Coach uses OpenRouter and NVIDEA Nemotron to generate budgeting recommendations.</p>
+<p>As API credentials cannot be included in the repository, please use the following instructions to enable AI functionality:</p>
+<ol>
+<li>Create an account at Openrouter using this link: https://openrouter.ai/</li>
+<li>Generate an Openrouter API key.</li>
+<li>Create a file named ".env" in the project root directory.</li>
+<li>Use the example layout in ".env.example" to add your key</li>
+<li>Restart the application.</li></ol>
+<p>Please allow approximately 5-10 seconds for AI responses to be generated. the project currently uses the free NVIDEA Nemotron model, which can sometimes respond slower</p>
+
+<h1>Running Automated Tests</h1>
+Execute all automated tests using: "pytest" in the terminal
+<p>The automated test suite currently contains eleven tests covering:</p>
+<ul>
+<li>Expense Services</li>
+<li>Analysis Service</li>
+<li>Budget Service</li>
+<li>Forecast Service</li>
+<li>AI Functionality</li></ul>
 
 <h1>Current Limitations</h1>
 <p>My application is currently a functional prototype and therefore does have several limitations:</p>
 <ul>
     <li>The application is designed for a single user only.</li>
-    <li>The monthly budget values are currently fixed rather than user configurable.</li>
     <li>Forecasting uses a simplified calculation method.</li>
     <li>Data visualisations and spending charts have not yet been implemented.</li>
     <li>SQLite is used instead of a production-scale database.</li>
-    <li>Error handling and validation are more limited than what is usually expected.</li>
+    <li>AI recommendations depend on the availability of the OpenRouter service and selected AI model.</li>
+    <li>User authentication has not yet been implemented.</li>
 </ul>
-<p>These limitations are planned to be addressed in Deliverable 3.</p>
 
 <h1>Generative AI Use Declaration</h1>
 <p>Microsoft Copilot was used to assist with debugging and resolving code issues, help implement my OpenRouter API, assist with the CSS and Jinga elements of my user interface and provided suggestions regarding my project structure.</p>
