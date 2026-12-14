@@ -62,5 +62,8 @@ Execute all automated tests using: "pytest" in the terminal
     <li>User authentication has not yet been implemented.</li>
 </ul>
 
+<h1>GitHub</h1>
+<p>All commits and pulls can be viewed on the Github page: https://github.com/MOFlynn1233/IS3329_BudgetBuddy</p>
+
 <h1>Generative AI Use Declaration</h1>
 <p>Microsoft Copilot was used to assist with debugging and resolving code issues, help implement my OpenRouter API, assist with the CSS and Jinga elements of my user interface and provided suggestions regarding my project structure.</p>
